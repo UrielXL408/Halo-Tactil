@@ -1,0 +1,12 @@
+name: Halo tactil
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - run: unzip -o parche.zip && bash parche/build.sh
+      - uses: actions/upload-artifact@v4
+        with: { name: Halo3-tactil, path: parche/Halo3-tactil.apk }
